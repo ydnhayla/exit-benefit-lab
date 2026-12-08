@@ -1,0 +1,471 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>퇴직금·실업급여 계산기 2026 | 퇴직소득세·연차수당까지 한 번에 — 퇴직·실업급여 계산소</title>
+<meta name="description" content="2026년 고용보험 기준으로 퇴직금과 퇴직소득세, 실업급여(구직급여) 예상 수령액, 미사용 연차수당을 한 화면에서 계산합니다. 상여금·연차수당 반영, 소정급여일수 120~270일 자동 계산. 회원가입·광고 없이 무료, 입력값은 서버로 전송되지 않습니다.">
+<link rel="canonical" href="https://ydnhayla.github.io/exit-benefit-lab/">
+<meta name="theme-color" content="#a83f2c">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="퇴직·실업급여 계산소">
+<meta property="og:title" content="퇴직금·실업급여 계산기 2026 — 세금·연차수당까지 한 화면에서">
+<meta property="og:description" content="퇴직금과 퇴직소득세, 실업급여 예상 수령액(상한 68,100원·하한 66,048원), 미사용 연차수당을 한 번에 계산합니다. 모든 계산은 브라우저 안에서만.">
+<meta property="og:url" content="https://ydnhayla.github.io/exit-benefit-lab/">
+<meta property="og:image" content="https://ydnhayla.github.io/exit-benefit-lab/assets/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="assets/css/style.css?v=1">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://ydnhayla.github.io/exit-benefit-lab/#app",
+      "name": "퇴직·실업급여 계산소",
+      "url": "https://ydnhayla.github.io/exit-benefit-lab/",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Any",
+      "inLanguage": "ko",
+      "description": "퇴직금·퇴직소득세, 실업급여(구직급여) 예상 수령액, 미사용 연차수당을 계산하는 무료 도구.",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+      "featureList": ["퇴직금 계산", "퇴직소득세 간이 계산", "실업급여 예상 수령액 계산", "소정급여일수 계산", "미사용 연차수당 계산", "퇴사 체크리스트"]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://ydnhayla.github.io/exit-benefit-lab/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "2026년 실업급여 상한액과 하한액은 얼마인가요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "2026년 1월 1일 이후 이직자는 1일 상한액 68,100원, 하한액 66,048원입니다. 상한액은 급여기초임금일액 상한 113,500원의 60%, 하한액은 2026년 최저임금 10,320원의 80%를 8시간에 적용한 금액입니다. 2025년 이직자는 상한 66,000원, 하한 64,192원이 적용됩니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "퇴직금은 어떻게 계산하나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "퇴직금 = 1일 평균임금 × 30일 × (재직일수 ÷ 365)입니다. 1일 평균임금은 퇴직일 직전 3개월 동안 지급된 임금 총액을 그 기간의 총일수로 나눈 금액이고, 여기에 연간 상여금과 최근 1년 연차수당의 3/12이 포함됩니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "퇴직금에 붙는 퇴직소득세는 얼마인가요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "퇴직소득세는 퇴직금에서 근속연수공제와 환산급여공제를 뺀 과세표준에 기본세율(6~45%)을 적용한 뒤 근속연수로 조정하고, 여기에 지방소득세 10%를 더합니다. 근속연수가 길고 퇴직금이 크지 않으면 세금이 0원인 경우도 많습니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "퇴직금을 받으면 실업급여가 줄어드나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "2019년 10월 1일 이후 이직자부터는 퇴직금 지급 여부와 관계없이 구직급여가 지급됩니다. 퇴직금 때문에 실업급여가 깎이지 않습니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "미사용 연차수당은 어떻게 계산하나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "1일 통상임금 × 미사용 연차일수로 계산합니다. 퇴직 시 지급하는 연차수당은 근로소득으로 과세되고, 청구권 소멸시효는 3년입니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "입력한 급여 정보는 어디에 저장되나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "모든 계산은 브라우저 안에서만 실행되며 어떤 값도 서버로 전송되지 않습니다. 체크리스트 상태만 이 브라우저에 저장되고, 초기화 버튼으로 지울 수 있습니다." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+
+<header class="site-header">
+  <div class="wrap header-in">
+    <a class="logo" href="index.html" aria-label="퇴직·실업급여 계산소 홈">
+      <span class="mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" width="26" height="26" role="img" aria-hidden="true">
+          <rect x="1" y="1" width="30" height="30" rx="8" fill="#a83f2c"/>
+          <path d="M6 13h20l-3-5H9z" fill="#f6e7c8"/>
+          <rect x="8" y="13" width="16" height="2" fill="#c1913a"/>
+          <rect x="10" y="16" width="2.6" height="9" fill="#f6e7c8"/>
+          <rect x="19.4" y="16" width="2.6" height="9" fill="#f6e7c8"/>
+          <rect x="7" y="25" width="18" height="2.2" rx="1" fill="#f6e7c8"/>
+          <rect x="14.6" y="17" width="2.8" height="7" fill="#2a585c"/>
+        </svg>
+      </span>
+      <span>퇴직·실업급여 계산소</span>
+    </a>
+    <nav class="nav" aria-label="주요 메뉴">
+      <a href="index.html" aria-current="page">계산기</a>
+      <a href="guide.html">계산 원리</a>
+      <a href="checklist.html">퇴사 체크리스트</a>
+      <a href="about.html">소개</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="wrap hero">
+    <p class="eyebrow"><span class="diamond" aria-hidden="true"></span>2026년 기준 · 퇴사 실무 3종</p>
+    <h1>퇴직금·실업급여,<br><span class="accent">한 화면에서</span> 셈해 보세요</h1>
+    <p class="lead">입사일과 급여만 넣으면 퇴직금과 퇴직소득세, 실업급여 예상 수령액, 미사용 연차수당을 차례로 보여드립니다. 상여금·연차수당 반영, 2025~2026년 고용보험 상·하한액, 소정급여일수 120~270일까지 자동으로 계산합니다.</p>
+    <div class="chips">
+      <span class="chip"><b>2026</b> 고용보험 기준</span>
+      <span class="chip">급여 정보 서버 전송 없음</span>
+      <span class="chip">회원가입·결제 없이 무료</span>
+      <span class="chip">모바일에서도 한 손으로</span>
+    </div>
+    <p class="disclaimer" role="note">
+      <strong>참고용 안내</strong> 이 사이트의 금액은 공개된 법령 기준으로 계산한 <b>모의 계산</b>입니다. 실제 지급액은 회사의 정산 방식과 관할 고용센터의 심사에 따라 달라지므로, 퇴직금은 회사·노무사, 실업급여는 고용센터(1350)에 확인하세요.
+    </p>
+  </section>
+
+  <section class="wrap calc" aria-label="계산기">
+    <div class="tabs" role="tablist" aria-label="계산기 종류">
+      <button class="tab is-active" role="tab" id="tab-sev" aria-controls="panel-sev" aria-selected="true" data-panel="sev">
+        <span class="tab-no" aria-hidden="true">01</span>
+        <span class="tab-t">퇴직금 · 세금</span>
+        <span class="tab-s">평균임금·퇴직소득세</span>
+      </button>
+      <button class="tab" role="tab" id="tab-job" aria-controls="panel-job" aria-selected="false" data-panel="job" tabindex="-1">
+        <span class="tab-no" aria-hidden="true">02</span>
+        <span class="tab-t">실업급여</span>
+        <span class="tab-s">구직급여·소정급여일수</span>
+      </button>
+      <button class="tab" role="tab" id="tab-leave" aria-controls="panel-leave" aria-selected="false" data-panel="leave" tabindex="-1">
+        <span class="tab-no" aria-hidden="true">03</span>
+        <span class="tab-t">연차수당</span>
+        <span class="tab-s">미사용 연차 정산</span>
+      </button>
+    </div>
+
+    <!-- ================= 01 퇴직금 ================= -->
+    <div class="panel is-active" id="panel-sev" role="tabpanel" aria-labelledby="tab-sev">
+      <div class="grid">
+        <form class="card form" id="sev-form" autocomplete="off" novalidate>
+          <h2>퇴직금 계산</h2>
+          <p class="hint">퇴직일 직전 3개월 임금으로 1일 평균임금을 구하고, 근속일수만큼 퇴직금을 계산합니다.</p>
+
+          <div class="row2">
+            <div class="field">
+              <label for="sev-start">입사일</label>
+              <input type="date" id="sev-start" value="2021-03-02">
+            </div>
+            <div class="field">
+              <label for="sev-end">퇴사일</label>
+              <input type="date" id="sev-end">
+              <span class="sub">마지막 근무일의 다음 날을 넣어도 결과는 거의 같습니다.</span>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="sev-gross3">최근 3개월 급여 총액 (세전)</label>
+            <div class="unit-row">
+              <input type="text" class="money has-unit" id="sev-gross3" inputmode="numeric" value="15,000,000">
+              <span class="unit">원</span>
+            </div>
+            <span class="sub">기본급·수당·식대 등 3개월 동안 지급된 임금을 모두 더한 금액입니다. 상여금과 연차수당은 아래에 따로 넣으세요.</span>
+          </div>
+
+          <div class="row2">
+            <div class="field">
+              <label for="sev-bonus">연간 상여금 총액</label>
+              <div class="unit-row">
+                <input type="text" class="money has-unit" id="sev-bonus" inputmode="numeric" value="0">
+                <span class="unit">원</span>
+              </div>
+              <span class="sub">연간 지급액의 3/12만 반영</span>
+            </div>
+            <div class="field">
+              <label for="sev-leave">최근 1년 연차수당</label>
+              <div class="unit-row">
+                <input type="text" class="money has-unit" id="sev-leave" inputmode="numeric" value="0">
+                <span class="unit">원</span>
+              </div>
+              <span class="sub">지급받은 경우에만 입력</span>
+            </div>
+          </div>
+
+          <div class="actions">
+            <button type="button" class="btn btn-primary" id="sev-copy">결과 복사</button>
+            <button type="button" class="btn btn-ghost" id="sev-share">링크 공유</button>
+            <button type="button" class="btn btn-ghost" id="sev-reset">초기화</button>
+          </div>
+        </form>
+
+        <div class="card result" id="sev-result" aria-live="polite"></div>
+      </div>
+    </div>
+
+    <!-- ================= 02 실업급여 ================= -->
+    <div class="panel" id="panel-job" role="tabpanel" aria-labelledby="tab-job" hidden>
+      <div class="grid">
+        <form class="card form" id="job-form" autocomplete="off" novalidate>
+          <h2>실업급여(구직급여) 계산</h2>
+          <p class="hint">이직일 기준으로 상·하한액과 소정급여일수를 적용합니다. 2026년 이직자는 상한 68,100원·하한 66,048원입니다.</p>
+
+          <div class="row2">
+            <div class="field">
+              <label for="job-end">이직일(퇴사일)</label>
+              <input type="date" id="job-end">
+              <span class="sub">이 날짜가 속한 해의 상·하한액이 적용됩니다.</span>
+            </div>
+            <div class="field">
+              <label for="job-age">이직일 당시 만 나이</label>
+              <input type="number" id="job-age" min="15" max="99" step="1" value="40" inputmode="numeric">
+              <span class="sub">50세 이상이면 급여일수가 늘어납니다.</span>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="job-gross3">최근 3개월 급여 총액 (세전)</label>
+            <div class="unit-row">
+              <input type="text" class="money has-unit" id="job-gross3" inputmode="numeric" value="9,000,000">
+              <span class="unit">원</span>
+            </div>
+            <span class="sub">퇴직 전 3개월 임금 총액 ÷ 그 기간의 총일수 = 급여기초임금일액(평균임금)</span>
+          </div>
+
+          <div class="row2">
+            <div class="field">
+              <label for="job-insured-y">고용보험 가입기간</label>
+              <div class="row3">
+                <div class="unit-row">
+                  <input type="number" id="job-insured-y" min="0" max="50" step="1" value="4" inputmode="numeric">
+                  <span class="unit">년</span>
+                </div>
+                <div class="unit-row">
+                  <input type="number" id="job-insured-m" min="0" max="11" step="1" value="0" inputmode="numeric">
+                  <span class="unit">개월</span>
+                </div>
+              </div>
+              <span class="sub">이직 전 18개월 중 피보험 단위기간 180일 이상이어야 받을 수 있습니다.</span>
+            </div>
+            <div class="field">
+              <label for="job-hours">1일 소정근로시간</label>
+              <div class="unit-row">
+                <input type="number" id="job-hours" min="1" max="8" step="0.5" value="8" inputmode="decimal">
+                <span class="unit">시간</span>
+              </div>
+              <span class="sub">단시간 근로자는 하한액이 시간에 비례해 줄어듭니다.</span>
+            </div>
+          </div>
+
+          <div class="field">
+            <span class="label">해당하는 경우</span>
+            <label class="check"><input type="checkbox" id="job-disabled"><span>장애인(50세 이상과 같은 급여일수 적용)</span></label>
+            <label class="check"><input type="checkbox" id="job-180" checked><span>이직 전 18개월 중 피보험 단위기간 180일 이상</span></label>
+          </div>
+
+          <div class="actions">
+            <button type="button" class="btn btn-primary" id="job-copy">결과 복사</button>
+            <button type="button" class="btn btn-ghost" id="job-share">링크 공유</button>
+            <button type="button" class="btn btn-ghost" id="job-reset">초기화</button>
+          </div>
+        </form>
+
+        <div class="card result" id="job-result" aria-live="polite"></div>
+      </div>
+    </div>
+
+    <!-- ================= 03 연차수당 ================= -->
+    <div class="panel" id="panel-leave" role="tabpanel" aria-labelledby="tab-leave" hidden>
+      <div class="grid">
+        <form class="card form" id="leave-form" autocomplete="off" novalidate>
+          <h2>미사용 연차수당 계산</h2>
+          <p class="hint">근로기준법 제60조 기준으로 발생 연차를 구하고, 남은 일수에 통상임금을 곱합니다.</p>
+
+          <div class="row2">
+            <div class="field">
+              <label for="leave-start">입사일</label>
+              <input type="date" id="leave-start" value="2021-03-02">
+            </div>
+            <div class="field">
+              <label for="leave-asof">기준일(퇴사일)</label>
+              <input type="date" id="leave-asof">
+            </div>
+          </div>
+
+          <div class="row2">
+            <div class="field">
+              <label for="leave-used">이미 사용한 연차(일)</label>
+              <input type="number" id="leave-used" min="0" max="40" step="0.5" value="8" inputmode="decimal">
+              <span class="sub">반차는 0.5일로 넣습니다.</span>
+            </div>
+            <div class="field">
+              <label for="leave-wage">1일 통상임금</label>
+              <div class="unit-row">
+                <input type="text" class="money has-unit" id="leave-wage" inputmode="numeric" value="160,000">
+                <span class="unit">원</span>
+              </div>
+              <span class="sub">월 통상임금 ÷ 209 × 8로 계산한 일급이 일반적입니다.</span>
+            </div>
+          </div>
+
+          <div class="actions">
+            <button type="button" class="btn btn-primary" id="leave-copy">결과 복사</button>
+            <button type="button" class="btn btn-ghost" id="leave-share">링크 공유</button>
+            <button type="button" class="btn btn-ghost" id="leave-reset">초기화</button>
+          </div>
+        </form>
+
+        <div class="card result" id="leave-result" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 기준 표 -->
+  <section class="wrap section" id="rates">
+    <h2 class="sec-title">2025~2026년 실업급여 기준</h2>
+    <p class="sec-sub">이직일이 속한 해의 금액이 적용됩니다. 2026년에는 하한액이 종전 상한액을 넘으면서 6년 만에 상한액이 올랐습니다.</p>
+    <div class="table-wrap card">
+      <table class="tbl">
+        <caption class="sr-only">연도별 실업급여 1일 상한액·하한액</caption>
+        <thead>
+          <tr><th scope="col">이직 연도</th><th scope="col" class="num">최저임금(시급)</th><th scope="col" class="num">1일 하한액</th><th scope="col" class="num">1일 상한액</th><th scope="col" class="num">30일 환산</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">2025년</th><td class="num">10,030원</td><td class="num">64,192원</td><td class="num">66,000원</td><td class="num">1,925,760 ~ 1,980,000원</td></tr>
+          <tr class="hl"><th scope="row">2026년</th><td class="num">10,320원</td><td class="num">66,048원</td><td class="num">68,100원</td><td class="num">1,981,440 ~ 2,043,000원</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="foot-note">하한액 = 최저임금 × 80% × 1일 소정근로시간(8시간). 상한액 = 급여기초임금일액 상한(2026년 113,500원) × 60%. 2025년 이직자는 종전 상한 110,000원 기준이 적용됩니다.</p>
+  </section>
+
+  <section class="wrap section" id="days">
+    <h2 class="sec-title">소정급여일수 (120~270일)</h2>
+    <p class="sec-sub">이직일 당시 나이와 고용보험 가입기간으로 정해집니다. 50세 이상이거나 장애인이면 오른쪽 값을 적용합니다.</p>
+    <div class="table-wrap card">
+      <table class="tbl">
+        <caption class="sr-only">고용보험 가입기간과 연령에 따른 소정급여일수</caption>
+        <thead>
+          <tr><th scope="col">고용보험 가입기간</th><th scope="col" class="num">50세 미만</th><th scope="col" class="num">50세 이상 · 장애인</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">1년 미만</th><td class="num">120일</td><td class="num">120일</td></tr>
+          <tr><th scope="row">1년 이상 ~ 3년 미만</th><td class="num">150일</td><td class="num">180일</td></tr>
+          <tr><th scope="row">3년 이상 ~ 5년 미만</th><td class="num">180일</td><td class="num">210일</td></tr>
+          <tr><th scope="row">5년 이상 ~ 10년 미만</th><td class="num">210일</td><td class="num">240일</td></tr>
+          <tr><th scope="row">10년 이상</th><td class="num">240일</td><td class="num">270일</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="foot-note">근거: 고용보험법 제50조 및 별표 1. 수급기간은 이직일 다음 날부터 12개월이고, 수급자격 인정 후 7일은 대기기간으로 지급되지 않습니다.</p>
+  </section>
+
+  <section class="wrap section">
+    <h2 class="sec-title">퇴직금에서 세금은 얼마나 빠질까</h2>
+    <p class="sec-sub">퇴직소득세는 퇴직금 전체에 세율을 곱하지 않습니다. 근속연수만큼 나눠 연간 소득처럼 계산한 뒤 다시 근속연수를 곱하는 구조입니다.</p>
+    <ol class="steps">
+      <li><b>퇴직소득금액</b> 퇴직금에서 비과세 소득을 뺀 금액</li>
+      <li><b>근속연수공제</b> 5년 이하 연 100만원, 10년 이하 500만원+연 200만원, 20년 이하 1,500만원+연 250만원, 20년 초과 4,000만원+연 300만원</li>
+      <li><b>환산급여</b> (퇴직소득금액 − 근속연수공제) ÷ 근속연수 × 12</li>
+      <li><b>환산급여공제</b> 800만원 이하 전액, 7,000만원 이하 800만원+60%, 1억원 이하 4,520만원+55%, 3억원 이하 6,170만원+45%, 3억원 초과 1억 5,170만원+35%</li>
+      <li><b>과세표준 → 세율</b> 기본세율 6~45%와 누진공제 적용</li>
+      <li><b>최종 세액</b> 환산산출세액 ÷ 12 × 근속연수, 여기에 지방소득세 10%</li>
+    </ol>
+    <p class="foot-note">근거: 소득세법 제48조·제55조. 퇴직연금(IRP)으로 받으면 당장 원천징수하지 않고 연금 수령 시점까지 과세가 미뤄집니다.</p>
+  </section>
+
+  <section class="wrap section" id="faq">
+    <h2 class="sec-title">자주 묻는 질문</h2>
+    <p class="sec-sub">계산 결과를 읽기 전에 확인하면 좋은 내용만 골랐습니다.</p>
+    <div class="faq">
+      <details class="qa" open>
+        <summary>2026년 실업급여 상한액과 하한액은 얼마인가요?</summary>
+        <div class="a"><p>2026년 1월 1일 이후 이직자는 1일 상한 68,100원, 하한 66,048원입니다. 상한은 급여기초임금일액 상한 113,500원의 60%, 하한은 2026년 최저임금 10,320원의 80%를 8시간에 적용한 값입니다. 2025년 이직자는 상한 66,000원, 하한 64,192원이 적용되니, 12월 31일과 1월 1일 사이에 하루 2,100원 차이가 생깁니다.</p></div>
+      </details>
+      <details class="qa">
+        <summary>퇴직금은 1년을 못 채우면 못 받나요?</summary>
+        <div class="a"><p>법정 퇴직금은 1주 15시간 이상 일하고 계속근로기간이 1년 이상일 때 발생합니다. 1년 미만이면 법정 퇴직금은 없지만, 회사 취업규칙이나 근로계약에서 별도로 정했다면 받을 수 있습니다. 이 계산기는 1년 미만이면 그 사실을 함께 알려드립니다.</p></div>
+      </details>
+      <details class="qa">
+        <summary>상여금과 연차수당도 퇴직금에 들어가나요?</summary>
+        <div class="a"><p>들어갑니다. 평균임금을 계산할 때 연간 상여금은 3/12, 최근 1년간 지급된 연차수당은 3/12을 3개월 임금에 더합니다(근로기준법 시행령 제2조). 상여금이 분기마다 나왔다면 3개월 안에 지급된 금액이 이미 3개월 임금에 포함돼 있으니, 연간 총액을 또 넣으면 이중 계산이 됩니다. 그럴 때는 상여금 칸을 0으로 두세요.</p></div>
+      </details>
+      <details class="qa">
+        <summary>퇴직금을 받으면 실업급여가 줄어드나요?</summary>
+        <div class="a"><p>줄지 않습니다. 2019년 10월 1일 이후 이직자부터는 퇴직금 지급 여부와 관계없이 구직급여가 지급됩니다. 두 제도는 따로 운영되므로 이 화면에서 두 금액을 각각 계산해 더해 봐도 됩니다.</p></div>
+      </details>
+      <details class="qa">
+        <summary>자발적으로 그만둬도 실업급여를 받을 수 있나요?</summary>
+        <div class="a"><p>원칙적으로는 어렵습니다. 다만 계약기간 만료, 권고사직, 임금 체불·최저임금 미달, 직장 내 괴롭힘, 통근이 불가능한 이사, 간병 등 정당한 사유가 있으면 인정될 수 있습니다. 사유를 입증할 자료를 준비해 고용센터에 상담하세요.</p></div>
+      </details>
+      <details class="qa">
+        <summary>실업급여는 언제까지 신청해야 하나요?</summary>
+        <div class="a"><p>이직일 다음 날부터 12개월 안에 신청해야 합니다. 워크넷에 구직등록을 한 뒤 관할 고용센터에 수급자격을 신청하고, 이후 4주마다 실업인정을 받습니다. 퇴사 직후 회사가 이직확인서를 신고해야 심사가 빨리 진행됩니다.</p></div>
+      </details>
+      <details class="qa">
+        <summary>미사용 연차수당은 어떻게 계산하고 언제까지 청구할 수 있나요?</summary>
+        <div class="a"><p>1일 통상임금 × 미사용 일수입니다. 퇴직할 때 남은 연차는 수당으로 정산해야 하고, 지급하지 않았다면 퇴직 후에도 청구할 수 있습니다. 청구권 소멸시효는 3년이고, 퇴직 시 받는 연차수당은 퇴직소득이 아닌 근로소득으로 과세됩니다.</p></div>
+      </details>
+      <details class="qa">
+        <summary>퇴직 후 건강보험료가 갑자기 오르나요?</summary>
+        <div class="a"><p>직장가입자에서 지역가입자로 바뀌면 소득·재산 기준으로 보험료가 다시 매겨져 오를 수 있습니다. 퇴직 전 18개월 중 직장가입자 기간이 통산 365일 이상이면 '임의계속가입'을 신청해 최대 36개월 동안 직장가입자 수준으로 낼 수 있습니다. 첫 지역보험료 납부기한에서 2개월이 지나기 전에 신청해야 합니다.</p></div>
+      </details>
+      <details class="qa">
+        <summary>계산 결과가 실제 금액과 다른 이유는 무엇인가요?</summary>
+        <div class="a"><p>회사마다 비과세 수당, 상여금 지급 시기, 평균임금 산정 방식이 다르고, 실업급여는 고용센터가 실제 임금 자료로 다시 계산합니다. 이 계산기는 공개된 법령과 입력값만으로 낸 추정치이므로, 실제 금액은 급여명세서·퇴직소득 원천징수영수증·고용센터 결정을 기준으로 확인하세요.</p></div>
+      </details>
+      <details class="qa">
+        <summary>입력한 급여 정보는 어디로 가나요?</summary>
+        <div class="a"><p>어디로도 가지 않습니다. 모든 계산은 브라우저 안에서만 실행되고 서버로 전송되는 값이 없습니다. 광고·추적 스크립트도 넣지 않았습니다. 체크리스트의 확인 표시만 이 브라우저에 저장되며 초기화할 수 있습니다.</p></div>
+      </details>
+    </div>
+  </section>
+
+  <section class="wrap section">
+    <div class="cta">
+      <div>
+        <h2>퇴사 순서가 헷갈린다면</h2>
+        <p>사직서부터 4대보험 정산, 이직확인서, 실업급여 신청까지 순서대로 정리해 두었습니다. 인쇄해서 하나씩 지워 가세요.</p>
+      </div>
+      <a class="btn btn-primary" href="checklist.html">퇴사 체크리스트 열기</a>
+    </div>
+  </section>
+</main>
+
+<!-- rv-verse:start (리차드 실무 & K-헤리티지 유니버스) -->
+<section class="rv-verse">
+  <div class="rv-verse__card">
+    <p class="rv-verse__eyebrow"><i aria-hidden="true"></i><span>리차드 실무 &amp; K-헤리티지 유니버스</span></p>
+    <h2 class="rv-verse__title">같이 쓰면 좋은 실무 도구</h2>
+    <p class="rv-verse__desc">회사에서 바로 쓰는 무료 도구를 직접 만들었습니다. 서버로 보내는 값 없이 브라우저 안에서만 동작하고, 광고·추적 스크립트를 넣지 않았습니다.</p>
+    <ul class="rv-verse__grid">
+      <li><a href="https://ydnhayla.github.io/paycheck-lab/" rel="noopener noreferrer" target="_blank"><strong>월급계산소</strong><span>실수령액·퇴직금·연차 계산</span></a></li>
+      <li><a href="https://ydnhayla.github.io/cancel-guide/" rel="noopener noreferrer" target="_blank"><strong>해지바로</strong><span>구독 15종 공식 해지 링크</span></a></li>
+      <li><a href="https://ydnhayla.github.io/polite-no/" rel="noopener noreferrer" target="_blank"><strong>거절의 품격</strong><span>상황별 정중한 거절 멘트</span></a></li>
+      <li><a href="https://ydnhayla.github.io/pw-studio/" rel="noopener noreferrer" target="_blank"><strong>비밀번호 스튜디오</strong><span>사이트 규칙에 맞는 비밀번호</span></a></li>
+      <li><a href="https://ydnhayla.github.io/naming-rule/" rel="noopener noreferrer" target="_blank"><strong>파일명 규칙소</strong><span>팀 표준 파일명·폴더 규칙</span></a></li>
+      <li><a href="https://ydnhayla.github.io/dday-keeper/" rel="noopener noreferrer" target="_blank"><strong>만료일 지킴이</strong><span>기프티콘·쿠폰 D-Day 관리</span></a></li>
+      <li><a href="https://ydnhayla.github.io/exit-benefit-lab/" rel="noopener noreferrer" target="_blank"><strong>퇴직·실업급여 계산소<em class="rv-verse__now">여기</em></strong><span>퇴직금·실업급여·연차수당</span></a></li>
+    </ul>
+    <p class="rv-verse__more"><span>더 보기</span><a href="https://richard-automation.blogspot.com/" rel="noopener noreferrer" target="_blank">블로그 · 업무 자동화 실전 노트</a><a href="https://yongdonglee.gumroad.com/" rel="noopener noreferrer" target="_blank">Gumroad · 프롬프트·템플릿</a><a href="https://yongdonglee.itch.io/" rel="noopener noreferrer" target="_blank">itch.io · 게임 &amp; 에셋</a></p>
+    <p class="rv-verse__note">진행 중인 프로젝트 · 새 도구는 블로그에 먼저 소개합니다.</p>
+  </div>
+</section>
+<!-- rv-verse:end -->
+
+<footer class="site-footer">
+  <div class="wrap footer-in">
+    <div>
+      <a class="logo" href="index.html"><span class="mark" aria-hidden="true">退</span><span>퇴직·실업급여 계산소</span></a>
+      <p class="footer-note"><strong>기준:</strong> 근로기준법(퇴직금·연차), 고용보험법(구직급여), 소득세법(퇴직소득세), 2025~2026년 최저임금. 이 사이트의 계산 결과는 참고용 추정치이며 법적 효력이 없습니다. 실제 지급액은 회사 정산과 관할 고용센터의 결정을 따릅니다.</p>
+    </div>
+    <div class="footer-links">
+      <a href="index.html">계산기</a>
+      <a href="guide.html">계산 원리</a>
+      <a href="checklist.html">퇴사 체크리스트</a>
+      <a href="about.html">소개</a>
+      <a href="privacy.html">개인정보처리방침</a>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/calc.js?v=1"></script>
+<script src="assets/js/app.js?v=1"></script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="퇴직·실업급여 계산소">
+  <rect x="1" y="1" width="62" height="62" rx="16" fill="#a83f2c"/>
+  <path d="M11 26h42l-6-11H17z" fill="#f6e7c8"/>
+  <rect x="15" y="26" width="34" height="4" fill="#c1913a"/>
+  <rect x="19" y="32" width="5.5" height="19" fill="#f6e7c8"/>
+  <rect x="39.5" y="32" width="5.5" height="19" fill="#f6e7c8"/>
+  <rect x="13" y="51" width="38" height="4.6" rx="2" fill="#f6e7c8"/>
+  <rect x="28.5" y="34" width="6" height="14" fill="#2a585c"/>
+</svg>
