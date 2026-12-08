@@ -506,6 +506,11 @@
     readShare();
     calcAll();
 
+    // 같은 탭에서 공유 링크의 주소만 바뀌는 경우에도 입력값을 불러옵니다.
+    window.addEventListener('hashchange', function () {
+      if (location.hash.indexOf('?') > 0) readShare();
+    });
+
     var map = [
       ['sev-copy', function () { var s = summarySev(); s ? copyText(s) : toast('먼저 금액을 입력해 주세요.'); }],
       ['job-copy', function () { var s = summaryJob(); s ? copyText(s) : toast('먼저 금액을 입력해 주세요.'); }],
